@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>For my Baby 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #7ec8e3, #f9c0d3);
+    font-family:Roboto,Arial;
+    overflow:hidden;
+    animation: gradientShift 10s ease infinite alternate;
+  }
+
+  @keyframes gradientShift {
+    0% {background: linear-gradient(135deg, #7ec8e3, #f9c0d3);}
+    50% {background: linear-gradient(135deg, #a1d6f9, #ffb6c1);}
+    100% {background: linear-gradient(135deg, #7ec8e3, #f9c0d3);}
+  }
+
+  .card{
+    background:#ffffffcc;
+    padding:20px;
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter:blur(6px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+    position:relative;
+    z-index:2;
+  }
+
+  h1{
+    font-family:Pacifico,cursive;
+    font-size:28px;
+    margin:0 0 10px;
+    color:#4a2345;
+  }
+
+  .typed{
+    white-space:pre-line;
+    font-size:18px;
+    color:#4a2a3d;
+    min-height:100px;
+  }
+
+  .cursor{
+    display:inline-block;
+    width:8px;
+    height:20px;
+    background:#4a2a3d;
+    margin-left:4px;
+    animation:blink 1s infinite;
+  }
+
+  @keyframes blink{50%{opacity:0}}
+
+  button{
+    margin-top:12px;
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    background:#ff5c8a;
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:0 6px 15px rgba(255,0,90,0.25);
+  }
+
+  .heart, .mini-word{
+    position:absolute;
+    opacity:.8;
+    animation:floatUp linear forwards;
+  }
+
+  .heart{
+    width:16px;
+    height:16px;
+    background:#ff5c8a;
+    transform:rotate(45deg);
+    box-shadow: 0 0 8px #ff5c8a, 0 0 16px #ff5c8a;
+  }
+
+  .heart:before,
+  .heart:after{
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:#ff5c8a;
+    border-radius:50%;
+    box-shadow: 0 0 8px #ff5c8a, 0 0 16px #ff5c8a;
+  }
+
+  .heart:before{left:-8px;top:0}
+  .heart:after{left:0;top:-8px}
+
+  .mini-word{
+    font-size:14px;
+    font-weight:700;
+    color:#ff5c8a;
+  }
+
+  @keyframes floatUp{
+    0%{transform:translateY(0); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-100vh); opacity:0;}
+  }
+
+  .floating-stars{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;
+  }
+
+  .star{
+    position:absolute;
+    width:4px;height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite ease-in-out;
+    box-shadow: 0 0 4px #fff, 0 0 8px #fff;
+  }
+  @keyframes twinkle{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+
+<body>
+<div class="floating-stars" id="starContainer"></div>
+
+<div class="card">
+  <h1>For my Baby 💖</h1>
+  <div id="typed" class="typed"></div><span class="cursor" id="cursor"></span>
+  <button onclick="startTyping()">Replay Animation</button>
+</div>
+
+<script>
+const messages = [
+  "I love you so much and I will not be impatient.",
+  "Please talk to me, I promise I will not repeat my mistakes.",
+  "I will change myself for us, and I love you more than I can ever express."
+];
+
+const typedEl = document.getElementById("typed");
+const cursor = document.getElementById("cursor");
+let speed = 45;
+
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function typeLine(line){
+  for(let i=0; i<line.length; i++){
+    typedEl.textContent += line[i];
+    await sleep(speed);
+  }
+  typedEl.textContent += "\n\n";
+  await sleep(500);
+}
+
+async function startTyping(){
+  typedEl.textContent = "";
+  cursor.style.display = "inline-block";
+  for(const line of messages){
+    await typeLine(line);
+  }
+  cursor.style.display = "none";
+}
+
+startTyping();
+
+// Floating Hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (4 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+
+// Mini floating words
+const miniWords = ["💖 Love you 💖", "🥰 Baby 🥰", "Forever ❤️", "Always 💕"];
+function createMiniWord(){
+  const word = document.createElement("div");
+  word.className = "mini-word";
+  word.textContent = miniWords[Math.floor(Math.random()*miniWords.length)];
+  word.style.left = Math.random()*100 + "vw";
+  word.style.animationDuration = (4 + Math.random()*3) + "s";
+  document.body.appendChild(word);
+  setTimeout(()=>word.remove(),8000);
+}
+
+// Twinkling stars
+function createStar(){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random()*100+'vw';
+  star.style.top = Math.random()*100+'vh';
+  star.style.animationDuration=(1+Math.random()*2)+'s';
+  document.getElementById('starContainer').appendChild(star);
+  setTimeout(()=>star.remove(),3000);
+}
+
+setInterval(createHeart,600);
+setInterval(createMiniWord,800);
+setInterval(createStar,200);
+</script>
+</body>
+</html>
